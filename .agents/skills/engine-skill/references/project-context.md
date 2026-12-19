@@ -3,7 +3,7 @@
 Inspected 2026-10-25. Recheck the current repository before relying on this snapshot.
 
 - Read root `AGENTS.md`, `README.md`, `design.md` and `docs/assets.md`. This is a C++20/WebAssembly 3D cafe game with a warm Scandinavian dollhouse direction. Do not add a native host merely because the engine supports one.
-- Engine root is the explicit `WEBENGINE_SOURCE_DIR` override when configured; otherwise CMake FetchContent obtains the pinned WebEngine revision. At inspection the pin was `56080eca124c9a62e15b146799a8004bdad5a9b2`. Resolve the actual build cache/source directory before selecting APIs. Do not silently change the pin or point it at the sibling engine.
+- Engine root is the explicit `WEBENGINE_SOURCE_DIR` override when configured; otherwise CMake FetchContent obtains the pinned WebEngine revision. Resolve the actual build cache/source directory before selecting APIs. Do not silently change the pin or point it at the sibling engine.
 - `cafe_game` links `WebEngine::Browser`, `engine_audio_browser` and `engine_assets_browser`. Preserve WebGPU and WebGL2 compatibility, asset-decode worker staging and third-party licenses.
 - Game rules belong in `src/simulation.hpp` and game-owned code. Brewing/serving/coins/pause are the prototype baseline. Customers, decoration, progression and the fuller GUI described in the design are targets, not all delivered systems.
 - Use simulation time for brewing, shifts and customer patience, and route accepted commands through the game simulation before changing coins or stock. Scene actors/UI project that state. Navigation and state machines can support customers without owning recipe/economy policy.

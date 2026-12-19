@@ -40,7 +40,7 @@ then prepare and serve the visible tickets. Menu contains save/load and settings
 The browser site is `build/browser/site/`; serve it over HTTP or HTTPS, including `.wasm` as `application/wasm`.
 No npm dependencies or API keys are needed to run the starter.
 
-The first configure fetches WebEngine at **56080eca124c9a62e15b146799a8004bdad5a9b2** and its pinned dependencies.
+The first configure fetches WebEngine at **bf14ce83dad084303766207b48232e85e8ccd823** and its pinned dependencies.
 To develop against an existing engine checkout:
 
 ```sh
@@ -56,7 +56,7 @@ Keep the dependency pin reviewed when updating the engine.
 The proposed reusable simulator library is scoped in the
 [v0.1 release plan](docs/simulator-library-release-plan.md). Its inventory,
 reservation, production and customer-service systems are implemented in the separate WebEngine working tree;
-CafeGame adopts the bundled portable module while retaining its renderer pin. See [save/load and validation](docs/simulator-saves.md).
+The game uses the bundled simulator for its campaign and persistence APIs. The WebEngine pin selects the renderer and browser runtime. See [save/load and validation](docs/simulator-saves.md).
 
 - `src/`: platform-independent game rules, 3D cafe scene and browser host.
 - `web/`: browser canvas, lightweight HUD and host callbacks.

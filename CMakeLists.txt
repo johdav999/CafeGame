@@ -8,12 +8,14 @@ endif()
 
 include(FetchContent)
 set(WEBENGINE_SOURCE_DIR "" CACHE PATH "Optional WebEngine checkout; otherwise fetch the pinned revision")
+# CafeGame uses the versioned simulator distribution with its campaign APIs.
+set(WEBENGINE_BUILD_SIMULATOR OFF)
 if(WEBENGINE_SOURCE_DIR)
   add_subdirectory("${WEBENGINE_SOURCE_DIR}" webengine EXCLUDE_FROM_ALL)
 else()
   FetchContent_Declare(webengine
     GIT_REPOSITORY https://github.com/johdav999/WebEngine.git
-    GIT_TAG 56080eca124c9a62e15b146799a8004bdad5a9b2)
+    GIT_TAG bf14ce83dad084303766207b48232e85e8ccd823)
   FetchContent_GetProperties(webengine)
   if(NOT webengine_POPULATED)
     FetchContent_Populate(webengine)
@@ -24,13 +26,8 @@ if(NOT TARGET WebEngine::Browser)
   message(FATAL_ERROR "WebEngine checkout must provide WebEngine::Browser; use the pinned revision.")
 endif()
 
-# A reproducible source distribution of the unreleased portable engine module.
-# The pinned renderer/runtime remains unchanged. Explicit newer engine checkouts
-# may supply the target themselves.
-if(NOT TARGET WebEngine::Simulator)
-  set(WEBENGINE_BUILD_SIMULATOR ON CACHE BOOL "Build simulator" FORCE)
-  add_subdirectory(vendor/webengine-simulator/simulator simulator EXCLUDE_FROM_ALL)
-endif()
+set(WEBENGINE_BUILD_SIMULATOR ON)
+add_subdirectory(vendor/webengine-simulator/simulator simulator EXCLUDE_FROM_ALL)
 
 add_executable(cafe_game src/browser_main.cpp src/cafe_scene.cpp)
 option(CAFE_GARDEN_DEVELOPMENT_FIXTURE "Enable owned Garden Cafe fixture; never distribute this build" OFF)
@@ -38,7 +35,7 @@ if(CAFE_GARDEN_DEVELOPMENT_FIXTURE)
   target_compile_definitions(cafe_game PRIVATE CAFE_GARDEN_DEVELOPMENT_FIXTURE=1)
 endif()
 target_include_directories(cafe_game PRIVATE src)
-target_link_libraries(cafe_game PRIVATE WebEngine::Browser engine_audio_browser engine_assets_browser WebEngine::Simulator engine_ai)
+target_link_libraries(cafe_game PRIVATE WebEngine::Simulator WebEngine::Browser engine_audio_browser engine_assets_browser engine_ai)
 target_compile_options(cafe_game PRIVATE -Wall -Wextra -Wpedantic -fexceptions)
 target_link_options(cafe_game PRIVATE
   -sALLOW_MEMORY_GROWTH=1 -sSTACK_SIZE=2097152 -sENVIRONMENT=web
